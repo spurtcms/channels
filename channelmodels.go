@@ -65,6 +65,9 @@ type Tblchannel struct {
 	SeoTitle           string              `gorm:"column:seo_title"`
 	SeoDescription     string              `gorm:"column:seo_description"`
 	SeoKeyword         string              `gorm:"column:seo_keyword"`
+JsonSchema         string    `gorm:"type:text"`
+	BreadcrumList      string    `gorm:"type:text"`
+	OgImage            string    `gorm:"type:character varying"`
 }
 
 type tblchannelcategory struct {
@@ -177,6 +180,9 @@ type TblChannel struct {
 	SeoTitle           string    `gorm:"type:character varying"`
 	SeoDescription     string    `gorm:"type:character varying"`
 	SeoKeyword         string    `gorm:"type:character varying"`
+JsonSchema         string    `gorm:"type:text"`
+	BreadcrumList      string    `gorm:"type:text"`
+	OgImage            string    `gorm:"type:character varying"`
 }
 
 type TblChannelCategorie struct {
@@ -237,6 +243,9 @@ type TblChannelEntries struct {
 	UserRoleId         int       `gorm:"type:integer"`
 	MembershipLevelId  int       `gorm:"type:integer"`
 	TechStackLogos     string    `gorm:"type:character varying"`
+JsonSchema         string    `gorm:"type:text"`
+	BreadcrumList      string    `gorm:"type:text"`
+	OgImage            string    `gorm:"type:character varying"`
 }
 
 type TblChannelEntryField struct {
@@ -356,6 +365,9 @@ type ChannelCreate struct {
 	SeoDescription     string
 	SeoKeyword         string
 	SlugName           string
+	JsonSchema         string
+	BreadcrumList      string
+	OgImage            string
 }
 
 type ChannelAddtionalField struct {

@@ -434,6 +434,9 @@ func (channel *Channel) FlexibleChannelEntriesList(input EntriesInputs) (Channel
 			MetaTitle:       data.MetaTitle,
 			Keyword:         data.Keyword,
 			ImageAltTag:     data.ImageAltTag,
+			JsonSchema:      data.JsonSchema,
+			BreadcrumList:   data.BreadcrumList,
+			OgImage:         data.OgImage,
 			CategoriesId:    data.CategoriesID,
 			RelatedArticles: data.RelatedArticles,
 			Feature:         data.Feature,
@@ -755,6 +758,12 @@ func (channel *Channel) CreateEntry(entriesrequired EntriesRequired, tenantid st
 
 	Entries.ImageAltTag = entriesrequired.SEODetails.ImageAltTag
 
+	Entries.JsonSchema = entriesrequired.SEODetails.JsonSchema
+
+	Entries.BreadcrumList = entriesrequired.SEODetails.BreadcrumList
+
+	Entries.OgImage = entriesrequired.SEODetails.OgImage
+
 	Entries.OrderIndex = 1
 
 	Entries.TenantId = tenantid
@@ -803,7 +812,7 @@ func (channel *Channel) CreateChannelEntryFields(entryid int, createdby int, Add
 		Entrfield.FieldName = val.FieldName
 
 		Entrfield.FieldValue = val.FieldValue
-		
+
 		Entrfield.FieldTypeId = val.FieldTypeId
 
 		Entrfield.FieldId = val.FieldId
@@ -853,6 +862,12 @@ func (channel *Channel) UpdateEntry(entriesrequired EntriesRequired, ChannelName
 	Entries.Keyword = entriesrequired.SEODetails.MetaKeywords
 
 	Entries.ImageAltTag = entriesrequired.SEODetails.ImageAltTag
+
+	Entries.JsonSchema = entriesrequired.SEODetails.JsonSchema
+
+	Entries.BreadcrumList = entriesrequired.SEODetails.BreadcrumList
+
+	Entries.OgImage = entriesrequired.SEODetails.OgImage
 
 	Entries.MemebrshipLevelIds = entriesrequired.MembershipLevelids
 
@@ -938,7 +953,6 @@ func (channel *Channel) UpdateAdditionalField(AdditionalFields []AdditionalField
 
 			Entrfield.FieldTypeId = val.FieldTypeId
 
-
 			Entrfield.FieldId = val.FieldId
 
 			Entrfield.CreatedBy = val.ModifiedBy
@@ -962,7 +976,6 @@ func (channel *Channel) UpdateAdditionalField(AdditionalFields []AdditionalField
 			Entrfield.FieldValue = val.FieldValue
 
 			Entrfield.FieldTypeId = val.FieldTypeId
-
 
 			Entrfield.FieldId = val.FieldId
 
@@ -1403,6 +1416,9 @@ func (channel *Channel) FetchChannelEntryDetail(inputs EntriesInputs, multiFetch
 				MetaTitle:       data.MetaTitle,
 				Keyword:         data.Keyword,
 				ImageAltTag:     data.ImageAltTag,
+				JsonSchema:      data.JsonSchema,
+				BreadcrumList:   data.BreadcrumList,
+				OgImage:         data.OgImage,
 				CategoriesId:    data.CategoriesID,
 				RelatedArticles: data.RelatedArticles,
 				Feature:         data.Feature,
@@ -1599,6 +1615,9 @@ func (channel *Channel) FetchChannelEntryDetail(inputs EntriesInputs, multiFetch
 			MetaTitle:       data.MetaTitle,
 			Keyword:         data.Keyword,
 			ImageAltTag:     data.ImageAltTag,
+			JsonSchema:      data.JsonSchema,
+			BreadcrumList:   data.BreadcrumList,
+			OgImage:         data.OgImage,
 			CategoriesId:    data.CategoriesID,
 			RelatedArticles: data.RelatedArticles,
 			Feature:         data.Feature,
@@ -1849,7 +1868,7 @@ func (channel *Channel) CategoryBasedEntriesCount(catid int, channelId int, tena
 		return 0, autherr
 	}
 
-	count, err := EntryModel.CategoryBasedEntriesCount(catid,channelId, tenantId, channel.DB)
+	count, err := EntryModel.CategoryBasedEntriesCount(catid, channelId, tenantId, channel.DB)
 	if err != nil {
 		return 0, err
 	}

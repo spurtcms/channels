@@ -100,6 +100,9 @@ func (channel *Channel) CreateChannel(channelcreate ChannelCreate, moduleid int,
 	cchannel.SeoTitle = channelcreate.SeoTitle
 	cchannel.SeoDescription = channelcreate.SeoDescription
 	cchannel.SeoKeyword = channelcreate.SeoKeyword
+		cchannel.JsonSchema = channelcreate.JsonSchema
+	cchannel.BreadcrumList = channelcreate.BreadcrumList
+	cchannel.OgImage = channelcreate.OgImage
 	ch, chanerr := CH.CreateChannel(&cchannel, channel.DB)
 
 	if chanerr != nil {
@@ -575,7 +578,7 @@ func (channel *Channel) GetAllMasterFieldType(tenantid string) (field []TblField
 
 /*Edit channel*/
 
-func (channel *Channel) EditChannel(ChannelName string, channeluniqueid string, channelslugname string, ChannelDescription, seotitle, seodescription, seokeyword string, modifiedby int, channelid int, CategoryIds []string, tenantid string) error {
+func (channel *Channel) EditChannel(ChannelName string, channeluniqueid string, channelslugname string, ChannelDescription, seotitle, seodescription, seokeyword, jsonschema, breadcrumlist, ogimage string, modifiedby int, channelid int, CategoryIds []string, tenantid string) error {
 
 	autherr := AuthandPermission(channel)
 
@@ -597,6 +600,12 @@ func (channel *Channel) EditChannel(ChannelName string, channeluniqueid string, 
 	chn.SeoDescription = seodescription
 
 	chn.SeoKeyword = seokeyword
+
+	chn.JsonSchema = jsonschema
+
+	chn.BreadcrumList = breadcrumlist
+
+	chn.OgImage = ogimage
 
 	chn.SlugName = strings.ReplaceAll(strings.ToLower(channelslugname), " ", "-")
 
@@ -654,6 +663,8 @@ func (channel *Channel) EditChannel(ChannelName string, channeluniqueid string, 
 
 	return nil
 }
+
+
 func (channel *Channel) UpdateChannelField(channelupt ChannelUpdate, channelid int, tenantid string) error {
 
 	autherr := AuthandPermission(channel)
